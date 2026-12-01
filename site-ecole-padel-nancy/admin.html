@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Export des pré-inscriptions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="legal">
+  <div class="wrap" style="max-width:520px">
+    <h1>Export des pré-inscriptions</h1>
+    <p class="note">Page réservée à l’administrateur du site. Le mot de passe n’est ni enregistré ni envoyé dans l’adresse de la page.</p>
+    <form id="f" class="form-box" style="margin:0">
+      <label class="l" for="k">Mot de passe</label>
+      <input type="password" id="k" autocomplete="current-password" required
+             style="width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--mute-l);border-radius:10px;margin-bottom:1rem">
+      <button class="btn" type="submit">Télécharger le CSV</button>
+      <div id="m" class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</main>
+<script>
+  var f = document.getElementById("f"), m = document.getElementById("m");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    m.className = "msg info"; m.textContent = "Récupération en cours…";
+    fetch("/api/export", { headers: { Authorization: "Bearer " + document.getElementById("k").value } })
+      .then(function (r) {
+        if (r.status === 401) throw new Error("Mot de passe incorrect.");
+        if (!r.ok) throw new Error("Erreur " + r.status + ".");
+        var n = r.headers.get("X-Nombre");
+        return r.blob().then(function (b) { return { b: b, n: n }; });
+      })
+      .then(function (x) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(x.b);
+        a.download = "preinscriptions.csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        m.className = "msg ok"; m.textContent = x.n + " pré-inscription(s) téléchargée(s).";
+      })
+      .catch(function (err) { m.className = "msg err"; m.textContent = err.message; });
+  });
+</script>
+</body>
+</html>

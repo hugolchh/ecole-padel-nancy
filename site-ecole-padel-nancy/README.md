@@ -11,9 +11,16 @@ Site statique : pas d'installation, pas de build. Vercel sert les fichiers tels 
 - `config.js` : **le seul fichier à modifier pour brancher les outils** (formulaire, Google Analytics, Clarity, Vercel Analytics, e-mail de contact).
 - `fonts/` : les polices, hébergées avec le site (pas d'appel à Google Fonts).
 
+## Le formulaire et les données
+
+- `api/preinscription.js` reçoit chaque pré-inscription, la vérifie (e-mail, consentement, valeurs autorisées) et l'enregistre dans un espace privé Vercel Blob (région Paris), un fichier par personne.
+- `api/export.js` + `admin.html` : la page `/admin.html` demande le mot de passe (variable `EXPORT_KEY` dans Vercel) et télécharge toutes les réponses en CSV.
+- `package.json` : indique à Vercel d'installer `@vercel/blob`.
+- Pour supprimer les données d'une personne : tableau de bord Vercel, Storage, `preinscriptions`, supprimer son fichier.
+
 ## Ce qui reste à brancher (dans `config.js`)
 
-1. `formEndpoint` : l'adresse de l'outil qui enregistre les pré-inscriptions. Tant qu'elle est vide, le formulaire dit clairement que rien n'est enregistré.
+1. `formEndpoint` : déjà réglé sur `/api/preinscription`. Vide, le formulaire dirait clairement que rien n'est enregistré.
 2. `googleAnalyticsId` / `clarityId` / `vercelAnalytics` : les outils de mesure choisis. Ils ne se chargent que si le visiteur clique sur « Accepter ».
 3. `contactEmail` : l'adresse écrite sur la page de confidentialité.
 
