@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité et données · École de padel Nancy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313233A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%238DB8F0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">École de padel · Nancy</a>
+    <nav aria-label="Navigation principale"><a href="./">Retour au site</a></nav>
+  </div>
+</header>
+
+<main class="legal">
+  <div class="wrap" style="max-width:760px">
+    <h1>Confidentialité et données</h1>
+
+    <p>Ce site présente un projet de création d’entreprise réalisé dans un cadre pédagogique par Hugo Lach, étudiant. Aucune offre n’y est vendue. Cette page explique ce que devient ce que vous saisissez.</p>
+
+    <h2>Ce que je collecte</h2>
+    <p>Uniquement ce que vous écrivez dans le formulaire de pré-inscription : prénom (facultatif), adresse e-mail, niveau, classement (facultatif), parcours, club habituel, créneaux possibles et fourchette de prix.</p>
+
+    <h2>Pourquoi</h2>
+    <p>Pour mesurer l’intérêt pour le projet, définir le niveau « intermédiaire », choisir un prix et contacter les personnes intéressées quand les premiers groupes se forment. Rien n’est revendu ni utilisé pour de la publicité.</p>
+
+    <h2>Sur quelle base</h2>
+    <p>Votre consentement, donné en cochant la case du formulaire. Vous pouvez le retirer à tout moment.</p>
+
+    <h2>Combien de temps</h2>
+    <p>Les réponses sont conservées au plus 12 mois, ou jusqu’à la fin du projet si elle arrive avant, puis supprimées.</p>
+
+    <h2>Qui y a accès</h2>
+    <p>Moi-même, et l’outil technique qui enregistre les réponses. Le site est hébergé par Vercel, dont les serveurs peuvent se trouver hors de l’Union européenne.</p>
+
+    <h2>Cookies et mesure d’audience</h2>
+    <p>Le site peut utiliser des outils de mesure d’audience (par exemple Google Analytics, Microsoft Clarity ou Vercel Web Analytics) pour savoir combien de personnes le visitent et comment elles naviguent. Ils ne sont activés que si vous cliquez sur « Accepter » dans le bandeau. Vous pouvez changer d’avis avec « Gérer les cookies » en bas de chaque page.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l’accès à vos données, leur correction ou leur suppression, en écrivant à <span id="contact">l’adresse de contact (à renseigner)</span>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Projet de création d’entreprise réalisé dans un cadre pédagogique par Hugo Lach. Aucune offre n’est commercialisée à ce stade.</p>
+    <p><a href="./">Retour à l’accueil</a></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  (function () {
+    var c = (window.SITE_CONFIG || {}).contactEmail;
+    if (!c) return;
+    var el = document.getElementById("contact");
+    var a = document.createElement("a");
+    a.href = "mailto:" + c;
+    a.textContent = c;
+    el.textContent = "";
+    el.appendChild(a);
+  })();
+</script>
+</body>
+</html>
